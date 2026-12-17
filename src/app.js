@@ -5,45 +5,18 @@ const PORT = 7777;
 
 
 
-app.use("/test", (req, res)  => {
-    res.send("test");
+app.use("/user", (req, res, next)  => {
+    console.log("route handler 1");
+    // res.send("user fetched successfully 1");
+    next();
 });
 
-app.post("/user", (req, res)  => {
-    // save user data
-    res.send({
-        "mesage" : "saved user data sucessfully"
-    });
-});
 
-app.get("/user", (req, res)  => {
-    // get user data
-    res.send({
-        "mesage" : "user data fetched sucessfully"
-    });
+app.use("/user", (req, res, next)  => {
+    console.log("route handler 2");
+    res.send("user fetched successfully 2");
+    // next();
 });
-
-app.put("/user", (req, res)  => {
-    //update all data
-    res.send({
-        "mesage" : "all user data updated sucessfully"
-    });
-});
-
-app.patch("/user", (req, res)  => {
-    //update specific data
-    res.send({
-        "mesage" : "specific user data updated sucessfully"
-    });
-});
-
-app.delete("/user", (req, res)  => {
-    //delete user data
-    res.send({
-        "mesage" : "user data deleted sucessfully"
-    });
-});
-
 
 
 app.listen(PORT, ()=>{
